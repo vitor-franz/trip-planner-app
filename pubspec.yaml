@@ -67,18 +67,20 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
 
 flutter_native_splash:
-  color: "#FFF8DC"
+  color: "#E8502F"
   image: assets/logo/splash.png
   ios: false
   web: false
   android_12:
-    color: "#FFF8DC"
+    color: "#E8502F"
     image: assets/logo/splash_android12.png
 
 flutter_launcher_icons:
   android: true
   ios: false
   image_path: "assets/logo/trip_planner_icon.png"
+  adaptive_icon_background: "#E8502F"
+  adaptive_icon_foreground: "assets/logo/trip_planner_icon_foreground.png"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

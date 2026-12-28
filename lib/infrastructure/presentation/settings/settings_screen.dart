@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trip_planner/infrastructure/presentation/app/intl/app_localizations.dart';
-import 'package:trip_planner/infrastructure/presentation/app/components/trip_planner_logo_component.dart';
 import 'package:trip_planner/infrastructure/presentation/app/intl/intl_state.dart';
 import 'package:trip_planner/infrastructure/presentation/app/theme/theme_provider.dart';
 
@@ -27,10 +26,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 60),
-            
-            // Logo
-            Center(child: TripPlannerLogoComponent()),
-            const SizedBox(height: 30),
 
             // Preferences Section
             Row(
