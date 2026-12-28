@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:trip_planner/infrastructure/infrastructure.dart';
 import 'package:trip_planner/infrastructure/presentation/app/intl/app_localizations.dart';
 import 'package:trip_planner/infrastructure/presentation/app_state.dart';
+import 'package:trip_planner/infrastructure/presentation/features/trip/register/state.dart';
 import 'package:trip_planner/infrastructure/presentation/home/home_state.dart';
 import 'package:trip_planner/infrastructure/presentation/shared/layout/shell.dart';
 import 'package:trip_planner/infrastructure/presentation/shared/layout/shell_state.dart';
@@ -28,6 +29,9 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider.value(value: appState),
         ChangeNotifierProvider(create: (_) => ShellState()),
+        // Here and not in its screen because changing tabs recreates the screen,
+        // and what was typed would be lost.
+        ChangeNotifierProvider(create: (_) => TripRegisterState()),
         ChangeNotifierProvider(
           create: (_) => HomeProvider(
             tripRecomendationUseCase: tripRecomendationUseCase,
@@ -35,11 +39,8 @@ Future<void> main() async {
           ),
         ),
         ChangeNotifierProvider(
-          create: (_) => TripProvider(
-            tripUseCase: tripUseCase,
-            personUseCase: personUseCase,
-            stopUseCase: stopUseCase,
-          ),
+          create: (_) =>
+              TripProvider(tripUseCase: tripUseCase, stopUseCase: stopUseCase),
         ),
       ],
       child: const _TripPlannerApp(),

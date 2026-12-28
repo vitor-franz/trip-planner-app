@@ -47,6 +47,8 @@ class MapScreenState extends State<MapScreen> {
     if (!status.isGranted) return;
 
     final position = await Geolocator.getCurrentPosition();
+    if (!mounted) return;
+
     setState(() {
       _currentLocation = LatLng(position.latitude, position.longitude);
     });
@@ -631,62 +633,6 @@ class MapScreenState extends State<MapScreen> {
                   _experiences.add(StopExperience(experience: intl.contactWithNature));
                 }
 
-                if(_experiences.isEmpty) {
-                  showDialog(
-                    context: currentContext,
-                    builder: (dialogContext) => AlertDialog(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      title: Row(
-                        children: [
-                          Container(
-                            padding: EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: Colors.red.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Icon(Icons.error, color: Colors.red, size: 28),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              intl.errorAddStopTitle,
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.red,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      content: Text(
-                        intl.errorAddStopMsg,
-                        style: TextStyle(fontSize: 14),
-                      ),
-                      actions: [
-                        ElevatedButton(
-                          onPressed: () => Navigator.of(dialogContext).pop(),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.red,
-                            foregroundColor: theme.colorScheme.tertiary,
-                            padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                          child: Text(
-                            intl.ok,
-                            style: TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                  return;
-                }
-
                 final stop = Stop(
                   location: locationName,
                   start_date: _startDateController.text,
@@ -774,7 +720,12 @@ class MapScreenState extends State<MapScreen> {
         );
       }
 
-      provider.getRoute(_points).then((routedPoints) {
+      // After the first frame, because the provider notifies its listeners and
+      // they can't rebuild while this screen is still being built.
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        final routedPoints = await provider.getRoute(_points);
+        if (!mounted) return;
+
         setState(() {
           _points = routedPoints;
         });

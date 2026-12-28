@@ -49,7 +49,6 @@ class AppLocalizations {
       
       // Trip Register Screen
       'new_trip': 'New Trip',
-      'trip_data': 'Trip Data',
       'trip_title': 'Trip Title',
       'transport': 'Transport',
       'car': 'Car',
@@ -57,15 +56,15 @@ class AppLocalizations {
       'bus': 'Bus',
       'airplane': 'Airplane',
       'ship': 'Ship',
-      'group_data': 'Group Data',
       'age': 'Age',
       'add_person': 'Add Person',
-      'group_members': 'Group Members ({0})',
-      'map': 'Map',
-      'fullscreen_map': 'Fullscreen Map',
       'register_trip': 'Register Trip',
-      'success': 'Success!',
       'trip_created_successfully': 'Trip created successfully!',
+      'trip_not_saved': "Couldn't register the trip. Try again.",
+      'view_map': 'View map',
+      'delete_item': 'Delete {0}',
+      'year_old': '{0} year old',
+      'years_old': '{0} years old',
       'error': 'Error',
       'ok': 'Ok',
       
@@ -74,7 +73,6 @@ class AppLocalizations {
       'group_empty': 'Please add at least one person to the group.',
       'stops_empty': 'Please add at least one stop to the trip.',
       'age_required': 'Age is required.',
-      'age_invalid': 'Age must be a valid number.',
       'start_date_required': 'Start date is required.',
       'end_date_required': 'End date is required.',
       'end_date_error': 'End date cannot be before start date.',
@@ -95,8 +93,6 @@ class AppLocalizations {
       'addStop': 'Add Stop',
       'deleteStop': 'Delete Stop',
       'deleteStopConfirm': 'Are you sure you want to delete this stop? This action cannot be undone.',
-      'errorAddStopTitle': 'Error in Add Stop',
-      'errorAddStopMsg': 'You need to have, at least, one experience.',
       'dates': 'Dates',
       'experiences': 'Experiences',
       'unknownPlace': 'Unknown Place',
@@ -214,7 +210,6 @@ class AppLocalizations {
       'southern_brazil': 'Sul do Brasil',
       
       'new_trip': 'Nova Viagem',
-      'trip_data': 'Dados da Viagem',
       'trip_title': 'Título da Viagem',
       'transport': 'Transporte',
       'car': 'Carro',
@@ -222,15 +217,15 @@ class AppLocalizations {
       'bus': 'Ônibus',
       'airplane': 'Avião',
       'ship': 'Navio',
-      'group_data': 'Dados do Grupo',
       'age': 'Idade',
       'add_person': 'Adicionar Pessoa',
-      'group_members': 'Integrantes do Grupo ({0})',
-      'map': 'Mapa',
-      'fullscreen_map': 'Mapa em Tela Cheia',
       'register_trip': 'Cadastrar Viagem',
-      'success': 'Sucesso!',
       'trip_created_successfully': 'Viagem criada com sucesso!',
+      'trip_not_saved': 'Não foi possível cadastrar a viagem. Tente novamente.',
+      'view_map': 'Ver mapa',
+      'delete_item': 'Excluir {0}',
+      'year_old': '{0} ano',
+      'years_old': '{0} anos',
       'error': 'Erro',
       'ok': 'Ok',
       
@@ -239,7 +234,6 @@ class AppLocalizations {
       'group_empty': 'Adicione pelo menos uma pessoa ao grupo.',
       'stops_empty': 'Adicione pelo menos uma parada à viagem.',
       'age_required': 'A idade é obrigatória.',
-      'age_invalid': 'A idade deve ser um número válido.',
       'start_date_required': 'A data de início é obrigatória.',
       'end_date_required': 'A data de término é obrigatória.',
       'end_date_error': 'A data de término não pode ser anterior à data de início.',
@@ -259,8 +253,6 @@ class AppLocalizations {
       'addStop': 'Adicionar Parada',
       'deleteStop': 'Excluir Parada',
       'deleteStopConfirm': 'Tem certeza de que deseja excluir esta parada? Essa ação não pode ser desfeita.',
-      'errorAddStopTitle': 'Erro ao Adicionar Parada',
-      'errorAddStopMsg': 'Você precisa ter pelo menos uma experiência selecionada.',
       'dates': 'Datas',
       'experiences': 'Experiências',
       'unknownPlace': 'Local Desconhecido',
@@ -380,23 +372,22 @@ class AppLocalizations {
       
       // Trip Register Screen
       'new_trip': 'Nuevo Viaje',
-      'trip_data': 'Datos del Viaje',
       'trip_title': 'Título del Viaje',
       'transport': 'Transporte',
       'car': 'Coche',
-      'motorcycle': 'Motocicleta',
+      'motorcycle': 'Moto',
       'bus': 'Autobús',
       'airplane': 'Avión',
       'ship': 'Barco',
-      'group_data': 'Datos del Grupo',
       'age': 'Edad',
       'add_person': 'Agregar Persona',
-      'group_members': 'Miembros del Grupo ({0})',
-      'map': 'Mapa',
-      'fullscreen_map': 'Mapa en Pantalla Completa',
       'register_trip': 'Registrar Viaje',
-      'success': '¡Éxito!',
       'trip_created_successfully': '¡Viaje creado con éxito!',
+      'trip_not_saved': 'No se pudo registrar el viaje. Inténtalo de nuevo.',
+      'view_map': 'Ver mapa',
+      'delete_item': 'Eliminar {0}',
+      'year_old': '{0} año',
+      'years_old': '{0} años',
       'error': 'Error',
       'ok': 'Ok',
       
@@ -405,7 +396,6 @@ class AppLocalizations {
       'group_empty': 'Agrega al menos una persona al grupo.',
       'stops_empty': 'Agrega al menos una parada al viaje.',
       'age_required': 'La edad es obligatoria.',
-      'age_invalid': 'La edad debe ser un número válido.',
       'start_date_required': 'La fecha de inicio es obligatoria.',
       'end_date_required': 'La fecha de finalización es obligatoria.',
       'end_date_error': 'La fecha de finalización no puede ser anterior a la fecha de inicio.',
@@ -425,8 +415,6 @@ class AppLocalizations {
       'addStop': 'Agregar Parada',
       'deleteStop': 'Eliminar Parada',
       'deleteStopConfirm': '¿Estás seguro de que deseas eliminar esta parada? Esta acción no se puede deshacer.',
-      'errorAddStopTitle': 'Error al Agregar Parada',
-      'errorAddStopMsg': 'Debes tener al menos una experiencia seleccionada.',
       'dates': 'Fechas',
       'experiences': 'Experiencias',
       'unknownPlace': 'Lugar Desconocido',
@@ -556,7 +544,6 @@ class AppLocalizations {
   
   // Getters for Trip Register Screen
   String get newTrip => translate('new_trip');
-  String get tripData => translate('trip_data');
   String get tripTitle => translate('trip_title');
   String get transport => translate('transport');
   String get car => translate('car');
@@ -564,15 +551,14 @@ class AppLocalizations {
   String get bus => translate('bus');
   String get airplane => translate('airplane');
   String get ship => translate('ship');
-  String get groupData => translate('group_data');
   String get age => translate('age');
   String get addPerson => translate('add_person');
-  String groupMembers(String count) => translate('group_members', [count]);
-  String get map => translate('map');
-  String get fullscreenMap => translate('fullscreen_map');
   String get registerTrip => translate('register_trip');
-  String get success => translate('success');
   String get tripCreatedSuccessfully => translate('trip_created_successfully');
+  String get tripNotSaved => translate('trip_not_saved');
+  String get viewMap => translate('view_map');
+  String deleteItem(String name) => translate('delete_item', [name]);
+  String personAge(int age) => translate(age == 1 ? 'year_old' : 'years_old', [age.toString()]);
   String get error => translate('error');
   String get ok => translate('ok');
   
@@ -580,7 +566,6 @@ class AppLocalizations {
   String get groupEmpty => translate('group_empty');
   String get stopsEmpty => translate('stops_empty');
   String get ageRequired => translate('age_required');
-  String get ageInvalid => translate('age_invalid');
   String get startDateRequired => translate('start_date_required');
   String get endDateRequired => translate('end_date_required');
   String get endDateError => translate('end_date_error');
@@ -601,8 +586,6 @@ class AppLocalizations {
   String get addStop => translate('addStop');
   String get deleteStop => translate('deleteStop');
   String get deleteStopConfirm => translate('deleteStopConfirm');
-  String get errorAddStopTitle => translate('errorAddStopTitle');
-  String get errorAddStopMsg => translate('errorAddStopMsg');
   String get dates => translate('dates');
   String get experiences => translate('experiences');
   String get unknownPlace => translate('unknownPlace');

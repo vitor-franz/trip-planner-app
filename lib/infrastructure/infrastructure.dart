@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:trip_planner/modules/person/person_usecase.dart';
+import 'package:trip_planner/infrastructure/database/database.dart';
 import 'package:trip_planner/modules/search-result/search_result_repository.dart';
 import 'package:trip_planner/modules/search-result/search_result_usecase.dart';
 import 'package:trip_planner/modules/settings/repository.dart';
@@ -9,14 +9,12 @@ import 'package:trip_planner/modules/stop/stop_repository.dart';
 import 'package:trip_planner/modules/stop/stop_usecase.dart';
 import 'package:trip_planner/modules/trip-recomendation/trip_recomendation_repository.dart';
 import 'package:trip_planner/modules/trip-recomendation/trip_recomendation_usecase.dart';
-import 'package:trip_planner/modules/trip/trip_repository.dart';
-import 'package:trip_planner/modules/trip/trip_usecase.dart';
+import 'package:trip_planner/modules/trip/repository.dart';
+import 'package:trip_planner/modules/trip/spec.dart';
+import 'package:trip_planner/modules/trip/use_case.dart';
 
 /// Global instance for the trip use case.
 late final TripUseCase tripUseCase;
-
-/// Global instance for the person use case.
-late final PersonUseCase personUseCase;
 
 /// Global instance for the stop use case.
 late final StopUseCase stopUseCase;
@@ -33,15 +31,14 @@ late final SettingsUseCase settingsUseCase;
 /// Creates the repositories and use cases of the app.
 void initializeDependencies() {
   // Repositories
-  final tripRepository = TripRepository();
+  final tripRepository = newTripRepository(TripPlannerDatabase());
   final stopRepository = StopRepository();
   final tripRecomendationRepository = TripRecomendationRepository();
   final searchResultRepository = SearchResultRepository();
   final settingsRepository = newSettingsRepository(SharedPreferencesAsync());
 
   // Use cases
-  tripUseCase = TripUseCase(tripRepository: tripRepository);
-  personUseCase = PersonUseCase();
+  tripUseCase = newTripUseCase(tripRepository);
   stopUseCase = StopUseCase(stopRepository: stopRepository);
   tripRecomendationUseCase = TripRecomendationUseCase(
     tripRecomendationRepository: tripRecomendationRepository,

@@ -18,7 +18,7 @@ class _ListTripsScreenState extends State<ListTripsScreen> {
     super.initState();
 
     Future.microtask(() {
-      context.read<TripProvider>().getAllTrips(localUserID);
+      context.read<TripProvider>().getAllTrips();
     });
   }
 
@@ -132,7 +132,7 @@ class _ListTripsScreenState extends State<ListTripsScreen> {
               final result = await provider.updateTrip(updatedTrip, context);
 
               if (result == null) {
-                await provider.getAllTrips(localUserID);
+                await provider.getAllTrips();
 
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(

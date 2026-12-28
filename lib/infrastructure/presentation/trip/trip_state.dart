@@ -1,22 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:trip_planner/entities/person.dart';
 import 'package:trip_planner/entities/stop.dart';
 import 'package:trip_planner/entities/trip.dart';
 import 'package:trip_planner/infrastructure/presentation/app/intl/app_localizations.dart';
-import 'package:trip_planner/modules/person/person_usecase.dart';
 import 'package:trip_planner/modules/stop/stop_usecase.dart';
-import 'package:trip_planner/modules/trip/trip_usecase.dart';
-
-// The app has no login: every trip belongs to this fixed user while the trips
-// table still has the user_id column.
-const int localUserID = 1;
+import 'package:trip_planner/modules/trip/spec.dart';
 
 class TripProvider extends ChangeNotifier {
-  TripProvider({ required this.tripUseCase, required this.personUseCase, required this.stopUseCase });
+  TripProvider({ required this.tripUseCase, required this.stopUseCase });
 
   final TripUseCase tripUseCase;
-  final PersonUseCase personUseCase;
   final StopUseCase stopUseCase;
 
   Trip? _trip;
@@ -29,13 +22,6 @@ class TripProvider extends ChangeNotifier {
   List<Trip> _trips = [];
   List<Trip> get trips => _trips;
 
-  List<Person> _group = [];
-  List<Person> get group => _group;
-  set group(List<Person> newGroup) {
-    _group = newGroup;
-    notifyListeners();
-  }
-
   List<Stop> _stops = [];
   List<Stop> get stops => _stops;
   set stops(List<Stop> newStops) {
@@ -46,40 +32,11 @@ class TripProvider extends ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-  String? _errorTripTitle;
-  String? _errorName;
-  String? _errorAge;
-  String? _errorGroup;
   String? _errorStartDate;
   String? _errorEndDate;
-  String? _errorStops;
 
-  String? get errorTripTitle => _errorTripTitle;
-  String? get errorName => _errorName;
-  String? get errorAge => _errorAge;
-  String? get errorGroup => _errorGroup;
   String? get errorStartDate => _errorStartDate;
   String? get errorEndDate => _errorEndDate;
-  String? get errorStops => _errorStops;
-
-  bool validateTrip(String title, BuildContext context) {
-    _errorTripTitle = tripUseCase.validateTripTitle(title, context);
-    _errorGroup = tripUseCase.validateGroup(_group, context);
-    _errorStops = tripUseCase.validateStops(_stops, context);
-
-    notifyListeners();
-
-    return _errorTripTitle == null && _errorGroup == null && _errorStops == null;
-  }
-
-  bool validatePerson(String name, String age, BuildContext context) {
-    _errorName = personUseCase.validateName(name, context);
-    _errorAge = personUseCase.validateAge(age, context);
-
-    notifyListeners();
-
-    return _errorName == null && _errorAge == null;
-  }
 
   bool validateStopDates(String startDate, String endDate, BuildContext context) {
     _errorStartDate = stopUseCase.validateStartDate(startDate, context);
@@ -93,25 +50,6 @@ class TripProvider extends ChangeNotifier {
     notifyListeners();
 
     return _errorStartDate == null && _errorEndDate == null;
-  }
-
-  Future<String?> addTrip(Trip trip, BuildContext context) async {
-    final intl = AppLocalizations.of(context);
-    _isLoading = true;
-    notifyListeners();
-
-    try {
-      // Receives index of new User
-      final result = await tripUseCase.addTrip(trip);
-
-      if(result > 0) return null;
-      return intl.error;
-    } catch(e) {
-      return intl.unexpectedError;
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
   }
 
   Future<String?> deleteTrip(int? id, BuildContext context) async {
@@ -150,33 +88,18 @@ class TripProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> getAllTrips(int? user_id) async {
+  Future<void> getAllTrips() async {
     _isLoading = true;
     notifyListeners();
 
     try {
-      final allTrips = await tripUseCase.getAllTrips(user_id!);
-
-      if(allTrips != null) {
-        _trips = allTrips;
-        notifyListeners();
-      }
+      _trips = await tripUseCase.getAllTrips();
     } catch(e) {
       _trips = [];
     } finally {
       _isLoading = false;
       notifyListeners();
     }
-  }
-
-  void addPerson(Person person) {
-    _group.add(person);
-    notifyListeners();
-  }
-
-  void deletePerson(Person person) {
-    _group.remove(person);
-    notifyListeners();
   }
 
   void addStop(Stop stop) {

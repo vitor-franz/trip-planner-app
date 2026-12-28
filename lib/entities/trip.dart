@@ -1,8 +1,104 @@
-import 'package:flutter/foundation.dart';
+import 'dart:typed_data';
+
 import 'package:trip_planner/entities/person.dart';
 import 'package:trip_planner/entities/stop.dart';
 
-// Trip's Model
+/// Represents the transports of a trip.
+enum Transport {
+  /// Represents a car.
+  car('Car'),
+
+  /// Represents a motorcycle.
+  motorcycle('Motorcycle'),
+
+  /// Represents a bus.
+  bus('Bus'),
+
+  /// Represents an airplane.
+  airplane('Airplane'),
+
+  /// Represents a ship.
+  ship('Ship');
+
+  /// Standard constructor.
+  const Transport(this.code);
+
+  /// How the transport is saved in the trip.
+  final String code;
+}
+
+/// Represents a trip being created, with what the user fills in the form.
+final class NewTrip {
+  /// Standard constructor.
+  const NewTrip({
+    required this.title,
+    required this.transport,
+    required this.group,
+    required this.stops,
+    required this.mapImage,
+  });
+
+  /// Title of the trip.
+  final String title;
+
+  /// How the group travels.
+  final Transport transport;
+
+  /// The people of the trip.
+  final List<NewTripPerson> group;
+
+  /// The stops, in the order of the trip. There is at least one: the trip
+  /// starts with the first and ends with the last.
+  final List<NewTripStop> stops;
+
+  /// Picture of the map with the stops, null if it couldn't be taken.
+  final Uint8List? mapImage;
+}
+
+/// Represents a person of a [NewTrip].
+final class NewTripPerson {
+  /// Standard constructor.
+  const NewTripPerson({required this.name, required this.age});
+
+  /// Name of the person.
+  final String name;
+
+  /// Age of the person, in years.
+  final int age;
+}
+
+/// Represents a stop of a [NewTrip].
+final class NewTripStop {
+  /// Standard constructor.
+  const NewTripStop({
+    required this.location,
+    required this.startDate,
+    required this.endDate,
+    required this.latitude,
+    required this.longitude,
+    required this.experiences,
+  });
+
+  /// Name of the place.
+  final String location;
+
+  /// Day of arrival.
+  final DateTime startDate;
+
+  /// Day of departure.
+  final DateTime endDate;
+
+  /// Latitude of the place.
+  final double latitude;
+
+  /// Longitude of the place.
+  final double longitude;
+
+  /// What the user wants to experience there; may be empty.
+  final List<String> experiences;
+}
+
+// Trip's Model, of the screens not redesigned yet
 class Trip {
   final int? id; // Trip's ID [Auto Increment]
   final int? user_id; // User's ID [Related to Trip]
@@ -32,7 +128,7 @@ class Trip {
   }
 
   // Transforms Map<String, dynamic> in Trip
-  factory Trip.fromMap(Map<String, dynamic> map) {
+  factory Trip.fromMap(Map<String, dynamic> map, { List<Person>? group, List<Stop>? stops }) {
     return Trip(
       id: map['id'],
       user_id: map['user_id'],
@@ -42,6 +138,8 @@ class Trip {
       end_date: map['end_date'],
       map_image: map['map_image'],
       concluded: map['concluded'] == 1, // Transforms in Bool
+      group: group,
+      stops: stops,
     );
   }
 }
