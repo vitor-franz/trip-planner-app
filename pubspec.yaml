@@ -110,6 +110,12 @@ flutter:
     - assets/trip-recomendations/us-west-coast/
     - assets/trip-recomendations/western-eu/
 
+  # Variable font: Flutter maps each TextStyle.fontWeight to the wght axis.
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-Variable.ttf
+
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

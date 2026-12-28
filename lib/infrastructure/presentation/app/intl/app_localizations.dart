@@ -19,6 +19,9 @@ class AppLocalizations {
 
   static final Map<String, Map<String, String>> _localizedValues = {
     'en': {
+      // Bottom Navigation
+      'nav_home': 'Home',
+
       'name': 'Name',
       
       // Validation Errors
@@ -172,6 +175,9 @@ class AppLocalizations {
       'spanish': 'Spanish',
     },
     'pt': {
+      // Bottom Navigation
+      'nav_home': 'Início',
+
       'name': 'Nome',
       
       // Validation Errors
@@ -324,6 +330,9 @@ class AppLocalizations {
       'spanish': 'Espanhol',
     },
     'es': {
+      // Bottom Navigation
+      'nav_home': 'Inicio',
+
       'name': 'Nombre',
       
       // Validation Errors
@@ -489,6 +498,7 @@ class AppLocalizations {
     return translation;
   }
 
+  String get navHome => translate('nav_home');
   String get name => translate('name');
   
   // Getters for Validation Errors

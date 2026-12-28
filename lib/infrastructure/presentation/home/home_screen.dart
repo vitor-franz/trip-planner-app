@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trip_planner/infrastructure/presentation/app/intl/app_localizations.dart';
 import 'package:trip_planner/infrastructure/presentation/app/components/recomendations_list_component.dart';
-import 'package:trip_planner/infrastructure/presentation/bottom-navigator/bottom_navigator_state.dart';
+import 'package:trip_planner/infrastructure/presentation/shared/layout/shell_state.dart';
 import 'package:trip_planner/infrastructure/presentation/home/home_state.dart';
 import 'package:trip_planner/infrastructure/presentation/trip/trip_state.dart';
 
@@ -549,7 +549,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onPressed: () {
                           context.read<TripProvider>().trip = provider.recomendation1;
                           Navigator.of(dialogContext).pop();
-                          context.read<BottomNavigatorProvider>().index = 1;
+                          context.read<ShellState>().index = 1;
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: theme.colorScheme.primary,
@@ -616,7 +616,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onPressed: () {
                           context.read<TripProvider>().trip = provider.recomendation2;
                           Navigator.of(dialogContext).pop();
-                          context.read<BottomNavigatorProvider>().index = 1;
+                          context.read<ShellState>().index = 1;
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: theme.colorScheme.primary,
