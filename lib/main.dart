@@ -4,8 +4,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:provider/provider.dart';
 import 'package:trip_planner/infrastructure/infrastructure.dart';
 import 'package:trip_planner/infrastructure/presentation/app/intl/app_localizations.dart';
-import 'package:trip_planner/infrastructure/presentation/app/intl/intl_state.dart';
-import 'package:trip_planner/infrastructure/presentation/app/theme/theme_provider.dart';
+import 'package:trip_planner/infrastructure/presentation/app_state.dart';
 import 'package:trip_planner/infrastructure/presentation/home/home_state.dart';
 import 'package:trip_planner/infrastructure/presentation/shared/layout/shell.dart';
 import 'package:trip_planner/infrastructure/presentation/shared/layout/shell_state.dart';
@@ -21,15 +20,13 @@ Future<void> main() async {
 
   // The splash stays until the saved language and theme are loaded, so the app
   // opens directly on them.
-  final intlProvider = IntlProvider();
-  final themeProvider = ThemeProvider();
-  await (intlProvider.loadLanguage(), themeProvider.loadTheme()).wait;
+  final appState = AppState();
+  await appState.loadSettings();
 
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(value: intlProvider),
-        ChangeNotifierProvider.value(value: themeProvider),
+        ChangeNotifierProvider.value(value: appState),
         ChangeNotifierProvider(create: (_) => ShellState()),
         ChangeNotifierProvider(
           create: (_) => HomeProvider(
@@ -59,13 +56,19 @@ class _TripPlannerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final intlProvider = context.watch<IntlProvider>();
-    final themeProvider = context.watch<ThemeProvider>();
+    final appState = context.watch<AppState>();
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      themeMode: themeProvider.themeMode,
-      locale: intlProvider.locale,
+      themeMode: switch (appState.theme) {
+        .system => ThemeMode.system,
+        .light => ThemeMode.light,
+        .dark => ThemeMode.dark,
+      },
+      locale: switch (appState.language) {
+        final language? => Locale(language.code),
+        null => null,
+      },
       theme: lightTheme,
       darkTheme: darkTheme,
       home: const AppShell(),
@@ -75,11 +78,9 @@ class _TripPlannerApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: const [
-        Locale('en', 'US'),
-        Locale('pt', 'BR'),
-        Locale('es', 'ES'),
-      ],
+      // English comes first because it is the one used when the device's language
+      // isn't supported.
+      supportedLocales: const [Locale('en'), Locale('pt'), Locale('es')],
     );
   }
 }

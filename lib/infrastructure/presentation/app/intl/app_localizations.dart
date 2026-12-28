@@ -168,7 +168,17 @@ class AppLocalizations {
       'noPhotos': 'No photos added',
       
       'preferences': 'Preferences',
-      'dark_mode': 'Dark Mode',
+      'theme': 'Theme',
+      'theme_system': 'System',
+      'theme_light': 'Light',
+      'theme_dark': 'Dark',
+      'theme_system_hint': "Follows the phone's theme.",
+      'theme_light_hint': 'Always light, even when the phone is in dark mode.',
+      'theme_dark_hint': 'Always dark, even when the phone is in light mode.',
+      'about_app': 'About the app',
+      'version': 'Version {0}',
+      'maps': 'Maps',
+      'settings_not_saved': "Couldn't save your choice. It lasts until you close the app.",
       'language': 'Language',
       'english': 'English',
       'portuguese': 'Portuguese',
@@ -323,7 +333,17 @@ class AppLocalizations {
       
       // Config Screen
       'preferences': 'Preferências',
-      'dark_mode': 'Modo Escuro',
+      'theme': 'Tema',
+      'theme_system': 'Sistema',
+      'theme_light': 'Claro',
+      'theme_dark': 'Escuro',
+      'theme_system_hint': 'Acompanha o tema do celular.',
+      'theme_light_hint': 'Sempre claro, mesmo com o celular no escuro.',
+      'theme_dark_hint': 'Sempre escuro, mesmo com o celular no claro.',
+      'about_app': 'Sobre o app',
+      'version': 'Versão {0}',
+      'maps': 'Mapas',
+      'settings_not_saved': 'Não foi possível salvar sua escolha. Ela vale até você fechar o app.',
       'language': 'Idioma',
       'english': 'Inglês',
       'portuguese': 'Português',
@@ -478,7 +498,17 @@ class AppLocalizations {
       'noPhotos': 'No se agregaron fotos',
       
       'preferences': 'Preferencias',
-      'dark_mode': 'Modo Oscuro',
+      'theme': 'Tema',
+      'theme_system': 'Sistema',
+      'theme_light': 'Claro',
+      'theme_dark': 'Oscuro',
+      'theme_system_hint': 'Sigue el tema del teléfono.',
+      'theme_light_hint': 'Siempre claro, aunque el teléfono esté en modo oscuro.',
+      'theme_dark_hint': 'Siempre oscuro, aunque el teléfono esté en modo claro.',
+      'about_app': 'Sobre la app',
+      'version': 'Versión {0}',
+      'maps': 'Mapas',
+      'settings_not_saved': 'No se pudo guardar tu elección. Se mantiene hasta que cierres la app.',
       'language': 'Idioma',
       'english': 'Inglés',
       'portuguese': 'Portugués',
@@ -644,7 +674,17 @@ class AppLocalizations {
   String get noPhotos => translate('noPhotos');
 
   String get preferences => translate('preferences');
-  String get darkMode => translate('dark_mode');
+  String get theme => translate('theme');
+  String get themeSystem => translate('theme_system');
+  String get themeLight => translate('theme_light');
+  String get themeDark => translate('theme_dark');
+  String get themeSystemHint => translate('theme_system_hint');
+  String get themeLightHint => translate('theme_light_hint');
+  String get themeDarkHint => translate('theme_dark_hint');
+  String get aboutApp => translate('about_app');
+  String version(String number) => translate('version', [number]);
+  String get maps => translate('maps');
+  String get settingsNotSaved => translate('settings_not_saved');
   String get language => translate('language');
   String get english => translate('english');
   String get portuguese => translate('portuguese');

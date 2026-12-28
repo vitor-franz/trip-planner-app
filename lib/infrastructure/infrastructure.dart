@@ -1,6 +1,10 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:trip_planner/modules/person/person_usecase.dart';
 import 'package:trip_planner/modules/search-result/search_result_repository.dart';
 import 'package:trip_planner/modules/search-result/search_result_usecase.dart';
+import 'package:trip_planner/modules/settings/repository.dart';
+import 'package:trip_planner/modules/settings/spec.dart';
+import 'package:trip_planner/modules/settings/use_case.dart';
 import 'package:trip_planner/modules/stop/stop_repository.dart';
 import 'package:trip_planner/modules/stop/stop_usecase.dart';
 import 'package:trip_planner/modules/trip-recomendation/trip_recomendation_repository.dart';
@@ -23,6 +27,9 @@ late final TripRecomendationUseCase tripRecomendationUseCase;
 /// Global instance for the search result use case.
 late final SearchResultUseCase searchResultUseCase;
 
+/// Global instance for the settings use case.
+late final SettingsUseCase settingsUseCase;
+
 /// Creates the repositories and use cases of the app.
 void initializeDependencies() {
   // Repositories
@@ -30,6 +37,7 @@ void initializeDependencies() {
   final stopRepository = StopRepository();
   final tripRecomendationRepository = TripRecomendationRepository();
   final searchResultRepository = SearchResultRepository();
+  final settingsRepository = newSettingsRepository(SharedPreferencesAsync());
 
   // Use cases
   tripUseCase = TripUseCase(tripRepository: tripRepository);
@@ -41,4 +49,5 @@ void initializeDependencies() {
   searchResultUseCase = SearchResultUseCase(
     searchResultRepository: searchResultRepository,
   );
+  settingsUseCase = newSettingsUseCase(settingsRepository);
 }

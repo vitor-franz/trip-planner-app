@@ -7,7 +7,8 @@ const appFontFamily = 'Figtree';
 /// orange accent).
 ///
 /// [ColorScheme.secondary] is the dark fill of selected options;
-/// [ColorScheme.surfaceContainer] is the support color of cards and groups.
+/// [ColorScheme.surfaceContainer] is the support color of cards and groups,
+/// and [ColorScheme.surfaceContainerHighest] the dividers on top of it.
 /// [ColorScheme.tertiary] repeats it only because the screens not redesigned
 /// yet use it as their card color.
 final lightTheme = _buildTheme(
@@ -24,23 +25,31 @@ final lightTheme = _buildTheme(
     onSurface: Color(0xFF222222),
     onSurfaceVariant: Color(0xFF66625C),
     surfaceContainer: Color(0xFFF5F3EF),
+    surfaceContainerHighest: Color(0xFFDDD8CF),
     outline: Color(0xFFC9C2B6),
     outlineVariant: Color(0xFFE9E5DE),
   ),
 );
 
-/// Dark theme for the application. It still has the colors from before the
-/// redesign, which only covers the light theme for now.
+/// Dark theme for the application: the warm grays of the light one, darkened,
+/// with the same orange. The colors have the same roles as in [lightTheme].
 final darkTheme = _buildTheme(
   const ColorScheme.dark(
-    primary: Color(0xFFD2B48C),
-    secondary: Color(0xFFFFA07A),
-    tertiary: Color(0xFF2E2A27),
-    surface: Color(0xFF1B1A17),
-    onSurfaceVariant: Color(0xFFA8A29A),
-    surfaceContainer: Color(0xFF2E2A27),
-    outline: Color(0xFF57514A),
-    outlineVariant: Color(0xFF3A3631),
+    primary: Color(0xFFE8502F),
+    onPrimary: Color(0xFFFFFFFF),
+    secondary: Color(0xFFF5F3EF),
+    onSecondary: Color(0xFF222222),
+    tertiary: Color(0xFF282623),
+    onTertiary: Color(0xFFF5F3EF),
+    error: Color(0xFFF2B8B5),
+    onError: Color(0xFF601410),
+    surface: Color(0xFF191816),
+    onSurface: Color(0xFFF5F3EF),
+    onSurfaceVariant: Color(0xFFB0AAA1),
+    surfaceContainer: Color(0xFF282623),
+    surfaceContainerHighest: Color(0xFF3D3A36),
+    outline: Color(0xFF57524B),
+    outlineVariant: Color(0xFF302D2A),
   ),
 );
 
