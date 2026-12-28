@@ -9,7 +9,6 @@ import 'package:trip_planner/infrastructure/presentation/app/components/button_c
 import 'package:trip_planner/infrastructure/presentation/app/components/text_field_component.dart';
 import 'package:trip_planner/infrastructure/presentation/trip/map_screen.dart';
 import 'package:trip_planner/infrastructure/presentation/trip/trip_state.dart';
-import 'package:trip_planner/infrastructure/presentation/auth/auth_state.dart';
 
 class TripRegisterScreen extends StatefulWidget {
   const TripRegisterScreen({super.key});
@@ -31,7 +30,6 @@ class _TripRegisterScreenState extends State<TripRegisterScreen> {
     final intl = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final provider = context.read<TripProvider>();
-    final userProvider = context.read<AuthProvider>();
     final currentContext = context;
 
     final isValid = provider.validateTrip(_controllerTripTitle.text, context);
@@ -47,7 +45,7 @@ class _TripRegisterScreenState extends State<TripRegisterScreen> {
     }
 
     Trip trip = Trip(
-      user_id: userProvider.user!.id,
+      user_id: localUserID,
       title: _controllerTripTitle.text,
       transport: _dropdownValue,
       start_date: provider.stops.first.start_date,

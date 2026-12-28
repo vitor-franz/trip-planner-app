@@ -2,35 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class IntlProvider extends ChangeNotifier {
-  IntlProvider() { loadLanguage(); }
-
   static const String _languageKey = 'selected_language';
 
   Locale _locale = const Locale('en', 'US');
   Locale get locale => _locale;
 
-  bool _isInitialized = false;
-  bool get isInitialized => _isInitialized;
-
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
+  // Called before the app starts
   Future<void> loadLanguage() async {
-    _isInitialized = false;
-    notifyListeners();
-
     try {
       final prefs = await SharedPreferences.getInstance();
       final savedLanguage = prefs.getString(_languageKey);
       
       if (savedLanguage != null) {
         _locale = _getLocaleFromCode(savedLanguage);
+        notifyListeners();
       }
     } catch (e) {
-      throw Exception("Error in Load Language Provider: $e");
-    } finally {
-      _isInitialized = true;
-      notifyListeners();
+      // The app still opens, with the default language.
+      debugPrint("Error in Load Language Provider: $e");
     }
   }
 

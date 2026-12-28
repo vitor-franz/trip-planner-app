@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trip_planner/infrastructure/presentation/app/intl/app_localizations.dart';
-import 'package:trip_planner/infrastructure/presentation/auth/auth_state.dart';
 import 'package:trip_planner/infrastructure/presentation/trip/trip_details_screen.dart';
 import 'package:trip_planner/infrastructure/presentation/trip/trip_state.dart';
 import 'package:trip_planner/entities/trip.dart';
@@ -19,10 +18,7 @@ class _ListTripsScreenState extends State<ListTripsScreen> {
     super.initState();
 
     Future.microtask(() {
-      final user = context.read<AuthProvider>().user;
-      if (user != null) {
-        context.read<TripProvider>().getAllTrips(user.id);
-      }
+      context.read<TripProvider>().getAllTrips(localUserID);
     });
   }
 
@@ -136,10 +132,7 @@ class _ListTripsScreenState extends State<ListTripsScreen> {
               final result = await provider.updateTrip(updatedTrip, context);
 
               if (result == null) {
-                final user = context.read<AuthProvider>().user;
-                if (user != null) {
-                  await provider.getAllTrips(user.id);
-                }
+                await provider.getAllTrips(localUserID);
 
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(

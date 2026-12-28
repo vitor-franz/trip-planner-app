@@ -19,45 +19,11 @@ class AppLocalizations {
 
   static final Map<String, Map<String, String>> _localizedValues = {
     'en': {
-      // Login Screen
-      'welcome_back': 'Welcome Back!',
-      'sign_in_subtitle': 'Sign in to continue your journey',
-      'email': 'Email',
-      'password': 'Password',
-      'sign_in': 'Sign In',
-      'no_account': "Doesn't have an account? Click here to create one!",
-      'no_account_question': "Don't have an account? ",
-      'sign_up_link': 'Sign Up',
-      'or': 'or',
-      'login_successful': 'Login Successful',
-      'welcome_user': 'Welcome, {0}!',
-      'continue': 'Continue',
-      'login_failed': 'Login Failed',
-      'email_password_incorrect': 'Email or password incorrect',
-      'try_again': 'Try Again',
-      
-      // Register Screen
-      'create_account': 'Create Your Account',
-      'sign_up_subtitle': 'Join us and start planning your trips',
       'name': 'Name',
-      'sign_up': 'Sign Up',
-      'have_account': 'Already have an account? Click here to login!',
-      'have_account_question': 'Already have an account? ',
-      'sign_in_link': 'Sign In',
-      'register_successful': 'Register Successful',
-      'can_login_now': 'You can now login with your credentials',
-      'go_to_login': 'Go to Login',
       
       // Validation Errors
       'field_required': 'This field is required',
       'name_required': 'Name cannot be blank',
-      'email_required': 'Email cannot be blank',
-      'password_required': 'Password cannot be blank',
-      'invalid_email': 'Invalid email format',
-      'password_too_short': 'Password must be at least 8 characters',
-      'email_already_registered': "There's already a register with this email",
-      'register_error': 'Error during registration',
-      'delete_user_error': 'Error deleting user',
       
       // Home Screen
       'plan_your_next_adventure': 'Plan your next adventure',
@@ -71,7 +37,6 @@ class AppLocalizations {
       'select': 'Select',
       'try_different_words': 'Try searching with different words',
       'recommended_trips': 'Recommended Trips',
-      'welcome': 'Welcome, {0}',
       'search_destinations': 'Search destinations...',
       'no_results_found': 'No results found',
       'selected': 'Selected: {0}',
@@ -205,57 +170,13 @@ class AppLocalizations {
       'english': 'English',
       'portuguese': 'Portuguese',
       'spanish': 'Spanish',
-      'account': 'Account',
-      'your_information': 'Your Information',
-      'update_info': 'Update Information',
-      'information_updated': 'Information updated successfully!',
-      'delete_account': 'Delete Account',
-      'delete_account_confirm': 'Delete',
-      'delete_account_question': 'Are you sure you want to delete your account? This action cannot be undone.',
-      'log_out': 'Log Out',
-      'log_out_confirm': 'Confirm',
-      'log_out_question': 'Are you sure you want to log out?',
     },
     'pt': {
-      // Login Screen
-      'welcome_back': 'Bem-vindo de Volta!',
-      'sign_in_subtitle': 'Entre para continuar sua jornada',
-      'email': 'E-mail',
-      'password': 'Senha',
-      'sign_in': 'Entrar',
-      'no_account': 'Não tem uma conta? Clique aqui para criar uma!',
-      'no_account_question': 'Não tem uma conta? ',
-      'sign_up_link': 'Cadastre-se',
-      'or': 'ou',
-      'login_successful': 'Login Realizado',
-      'welcome_user': 'Bem-vindo, {0}!',
-      'continue': 'Continuar',
-      'login_failed': 'Falha no Login',
-      'email_password_incorrect': 'E-mail ou senha incorretos',
-      'try_again': 'Tentar Novamente',
-      
-      // Register Screen
-      'create_account': 'Crie Sua Conta',
-      'sign_up_subtitle': 'Junte-se a nós e comece a planejar suas viagens',
       'name': 'Nome',
-      'sign_up': 'Cadastrar',
-      'have_account': 'Já tem uma conta? Clique aqui para entrar!',
-      'have_account_question': 'Já tem uma conta? ',
-      'sign_in_link': 'Entre',
-      'register_successful': 'Cadastro Realizado',
-      'can_login_now': 'Agora você pode fazer login com suas credenciais',
-      'go_to_login': 'Ir para Login',
       
       // Validation Errors
       'field_required': 'Este campo é obrigatório',
       'name_required': 'Nome não pode estar em branco',
-      'email_required': 'E-mail não pode estar em branco',
-      'password_required': 'Senha não pode estar em branco',
-      'invalid_email': 'Formato de e-mail inválido',
-      'password_too_short': 'A senha deve ter pelo menos 8 caracteres',
-      'email_already_registered': 'Já existe um cadastro com este e-mail',
-      'register_error': 'Erro ao realizar cadastro',
-      'delete_user_error': 'Erro ao deletar usuário',
       
       // Home Screen
       'plan_your_next_adventure': 'Planeje sua próxima aventura',
@@ -269,7 +190,6 @@ class AppLocalizations {
       'select': 'Selecionar',
       'try_different_words': 'Tente buscar com outras palavras',
       'recommended_trips': 'Viagens Recomendadas',
-      'welcome': 'Bem-vindo, {0}',
       'search_destinations': 'Buscar destinos...',
       'no_results_found': 'Nenhum resultado encontrado',
       'selected': 'Selecionado: {0}',
@@ -402,57 +322,13 @@ class AppLocalizations {
       'english': 'Inglês',
       'portuguese': 'Português',
       'spanish': 'Espanhol',
-      'account': 'Conta',
-      'your_information': 'Suas Informações',
-      'update_info': 'Atualizar Informações',
-      'information_updated': 'Informações atualizadas com sucesso!',
-      'delete_account': 'Excluir Conta',
-      'delete_account_confirm': 'Excluir',
-      'delete_account_question': 'Tem certeza de que deseja excluir sua conta? Esta ação não pode ser desfeita.',
-      'log_out': 'Sair',
-      'log_out_confirm': 'Confirmar',
-      'log_out_question': 'Tem certeza de que deseja sair?',
     },
     'es': {
-      // Login Screen
-      'welcome_back': '¡Bienvenido de Nuevo!',
-      'sign_in_subtitle': 'Inicia sesión para continuar tu viaje',
-      'email': 'Correo Electrónico',
-      'password': 'Contraseña',
-      'sign_in': 'Iniciar Sesión',
-      'no_account': '¿No tienes una cuenta? ¡Haz clic aquí para crear una!',
-      'no_account_question': '¿No tienes una cuenta? ',
-      'sign_up_link': 'Regístrate',
-      'or': 'o',
-      'login_successful': 'Inicio de Sesión Exitoso',
-      'welcome_user': '¡Bienvenido, {0}!',
-      'continue': 'Continuar',
-      'login_failed': 'Error de Inicio de Sesión',
-      'email_password_incorrect': 'Correo o contraseña incorrectos',
-      'try_again': 'Intentar de Nuevo',
-      
-      // Register Screen
-      'create_account': 'Crea Tu Cuenta',
-      'sign_up_subtitle': 'Únete a nosotros y comienza a planificar tus viajes',
       'name': 'Nombre',
-      'sign_up': 'Registrarse',
-      'have_account': '¿Ya tienes una cuenta? ¡Haz clic aquí para iniciar sesión!',
-      'have_account_question': '¿Ya tienes una cuenta? ',
-      'sign_in_link': 'Inicia Sesión',
-      'register_successful': 'Registro Exitoso',
-      'can_login_now': 'Ahora puedes iniciar sesión con tus credenciales',
-      'go_to_login': 'Ir al Inicio de Sesión',
       
       // Validation Errors
       'field_required': 'Este campo es obligatorio',
       'name_required': 'El nombre no puede estar en blanco',
-      'email_required': 'El correo no puede estar en blanco',
-      'password_required': 'La contraseña no puede estar en blanco',
-      'invalid_email': 'Formato de correo inválido',
-      'password_too_short': 'La contraseña debe tener al menos 8 caracteres',
-      'email_already_registered': 'Ya existe un registro con este correo',
-      'register_error': 'Error al realizar el registro',
-      'delete_user_error': 'Error al eliminar usuario',
       
       // Home Screen
       'plan_your_next_adventure': 'Planifica tu próxima aventura',
@@ -466,7 +342,6 @@ class AppLocalizations {
       'select': 'Seleccionar',
       'try_different_words': 'Intenta buscar con otras palabras',
       'recommended_trips': 'Viajes Recomendados',
-      'welcome': 'Bienvenido, {0}',
       'search_destinations': 'Buscar destinos...',
       'no_results_found': 'No se encontraron resultados',
       'selected': 'Seleccionado: {0}',
@@ -599,16 +474,6 @@ class AppLocalizations {
       'english': 'Inglés',
       'portuguese': 'Portugués',
       'spanish': 'Español',
-      'account': 'Cuenta',
-      'your_information': 'Tu Información',
-      'update_info': 'Actualizar Información',
-      'information_updated': '¡Información actualizada con éxito!',
-      'delete_account': 'Eliminar Cuenta',
-      'delete_account_confirm': 'Eliminar',
-      'delete_account_question': '¿Estás seguro de que deseas eliminar tu cuenta? Esta acción no se puede deshacer.',
-      'log_out': 'Cerrar Sesión',
-      'log_out_confirm': 'Confirmar',
-      'log_out_question': '¿Estás seguro de que deseas cerrar sesión?',
     },
   };
 
@@ -624,48 +489,13 @@ class AppLocalizations {
     return translation;
   }
 
-  // Getters for Login Screen
-  String get welcomeBack => translate('welcome_back');
-  String get signInSubtitle => translate('sign_in_subtitle');
-  String get email => translate('email');
-  String get password => translate('password');
-  String get signIn => translate('sign_in');
-  String get noAccount => translate('no_account');
-  String get noAccountQuestion => translate('no_account_question');
-  String get signUpLink => translate('sign_up_link');
-  String get or => translate('or');
-  String get loginSuccessful => translate('login_successful');
-  String welcomeUser(String name) => translate('welcome_user', [name]);
-  String get continueText => translate('continue');
-  String get loginFailed => translate('login_failed');
-  String get emailPasswordIncorrect => translate('email_password_incorrect');
-  String get tryAgain => translate('try_again');
-  
-  // Getters for Register Screen
-  String get createAccount => translate('create_account');
-  String get signUpSubtitle => translate('sign_up_subtitle');
   String get name => translate('name');
-  String get signUp => translate('sign_up');
-  String get haveAccount => translate('have_account');
-  String get haveAccountQuestion => translate('have_account_question');
-  String get signInLink => translate('sign_in_link');
-  String get registerSuccessful => translate('register_successful');
-  String get canLoginNow => translate('can_login_now');
-  String get goToLogin => translate('go_to_login');
   
   // Getters for Validation Errors
   String get fieldRequired => translate('field_required');
   String get nameRequired => translate('name_required');
-  String get emailRequired => translate('email_required');
-  String get passwordRequired => translate('password_required');
-  String get invalidEmail => translate('invalid_email');
-  String get passwordTooShort => translate('password_too_short');
-  String get emailAlreadyRegistered => translate('email_already_registered');
-  String get registerError => translate('register_error');
-  String get deleteUserError => translate('delete_user_error');
   
   // Home Screen
-  String welcome(String name) => translate('welcome', [name]);
   String get planYourNextAdventure => translate('plan_your_next_adventure');
   String get searchDestinations => translate('search_destinations');
   String get searching => translate('searching');
@@ -809,17 +639,7 @@ class AppLocalizations {
   String get english => translate('english');
   String get portuguese => translate('portuguese');
   String get spanish => translate('spanish');
-  String get account => translate('account');
-  String get yourInformation => translate('your_information');
-  String get updateInfo => translate('update_info');
-  String get informationUpdated => translate('information_updated');
-  String get deleteAccount => translate('delete_account');
-  String get deleteAccountConfirm => translate('delete_account_confirm');
   String get deleteText => translate('delete');
-  String get deleteAccountQuestion => translate('delete_account_question');
-  String get logOut => translate('log_out');
-  String get logOutConfirm => translate('log_out_confirm');
-  String get logOutQuestion => translate('log_out_question');
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

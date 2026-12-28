@@ -30,7 +30,6 @@ lib/
 │ ├── app/                # Global state, themes, localization, components
 │ └── screens/            # Application screens and views
 └── modules/              # Feature modules
-├── user/                 # User feature (use case, repository, spec)
 ├── trip/                 # Trip feature (use case, repository, spec)
 ├── stop/                 # Stop feature (use case, repository, spec)
 └── ...                   # Other modules as needed

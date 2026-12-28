@@ -8,6 +8,10 @@ import 'package:trip_planner/modules/person/person_usecase.dart';
 import 'package:trip_planner/modules/stop/stop_usecase.dart';
 import 'package:trip_planner/modules/trip/trip_usecase.dart';
 
+// The app has no login: every trip belongs to this fixed user while the trips
+// table still has the user_id column.
+const int localUserID = 1;
+
 class TripProvider extends ChangeNotifier {
   TripProvider({ required this.tripUseCase, required this.personUseCase, required this.stopUseCase });
 

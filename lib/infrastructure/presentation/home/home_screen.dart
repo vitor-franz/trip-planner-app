@@ -4,7 +4,6 @@ import 'package:trip_planner/infrastructure/presentation/app/intl/app_localizati
 import 'package:trip_planner/infrastructure/presentation/app/components/recomendations_list_component.dart';
 import 'package:trip_planner/infrastructure/presentation/bottom-navigator/bottom_navigator_state.dart';
 import 'package:trip_planner/infrastructure/presentation/home/home_state.dart';
-import 'package:trip_planner/infrastructure/presentation/auth/auth_state.dart';
 import 'package:trip_planner/infrastructure/presentation/trip/trip_state.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -35,7 +34,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final intl = AppLocalizations.of(context);
-    final name = context.read<AuthProvider>().user!.name;
     final provider = context.watch<HomeProvider>();
 
     return SingleChildScrollView(
@@ -71,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        intl.welcomeUser(name),
+                        intl.tripPlanner,
                         style: TextStyle(
                           fontFamily: "Times New Roman",
                           fontSize: 18,
