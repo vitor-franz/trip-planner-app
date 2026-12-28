@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:trip_planner/entities/stop.dart';
@@ -24,7 +27,7 @@ class TripRegisterState with ChangeNotifier {
   var _personSubmitted = false;
   var _transport = Transport.car;
   var _group = <NewTripPerson>[];
-  var _mapKey = GlobalKey<MapScreenState>();
+  Uint8List? _mapImage;
 
   /// Trip title field controller.
   final titleController = TextEditingController();
@@ -50,9 +53,6 @@ class TripRegisterState with ChangeNotifier {
 
   /// The people of the trip.
   List<NewTripPerson> get group => List.unmodifiable(_group);
-
-  /// Key of the map shown on the screen, whose picture is saved with the trip.
-  GlobalKey<MapScreenState> get mapKey => _mapKey;
 
   /// Whether the title is missing, once the user tried to save the trip.
   bool get titleMissing => _submitted && titleController.text.trim().isEmpty;
@@ -93,11 +93,46 @@ class TripRegisterState with ChangeNotifier {
     );
   }
 
+  /// Keeps only the center of [screenshot], in landscape as the booklet shows
+  /// it. The whole screen would also be too big: Android can't read back a
+  /// database row with more than 2 MB.
+  Future<Uint8List> _cropMapImage(Uint8List screenshot) async {
+    const width = 700.0;
+    const height = 440.0;
+
+    final codec = await ui.instantiateImageCodec(screenshot);
+    final image = (await codec.getNextFrame()).image;
+    final source = applyBoxFit(
+      BoxFit.cover,
+      Size(image.width.toDouble(), image.height.toDouble()),
+      const Size(width, height),
+    ).source;
+
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder).drawImageRect(
+      image,
+      Alignment.center.inscribe(
+        source,
+        Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
+      ),
+      const Rect.fromLTWH(0, 0, width, height),
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+    final cropped = await recorder.endRecording().toImage(
+      width.toInt(),
+      height.toInt(),
+    );
+    final bytes = await cropped.toByteData(format: ui.ImageByteFormat.png);
+
+    return bytes!.buffer.asUint8List();
+  }
+
   void _reset() {
     _submitted = false;
     _personSubmitted = false;
     _transport = Transport.car;
     _group = [];
+    _mapImage = null;
     titleController.clear();
     nameController.clear();
     ageController.clear();
@@ -132,11 +167,17 @@ class TripRegisterState with ChangeNotifier {
     notifyListeners();
   }
 
-  /// Recreates the map of the screen. It only reads the stops when it opens, so
-  /// this is needed after they change somewhere else.
-  void reloadMap() {
-    _mapKey = GlobalKey<MapScreenState>();
-    notifyListeners();
+  /// Takes the picture of the map that is saved with the trip. The map of
+  /// [mapKey] must be on the screen.
+  Future<void> takeMapPicture(GlobalKey<MapScreenState> mapKey) async {
+    try {
+      final screenshot = await mapKey.currentState?.captureMapScreenshot();
+      if (screenshot != null) {
+        _mapImage = await _cropMapImage(screenshot);
+      }
+    } catch (e, stackTrace) {
+      logger.e('failed to take map picture', error: e, stackTrace: stackTrace);
+    }
   }
 
   /// Checks whether the trip can be saved with [stops], and shows what is
@@ -154,15 +195,13 @@ class TripRegisterState with ChangeNotifier {
     notifyListeners();
 
     try {
-      final mapImage = await _mapKey.currentState?.captureMapScreenshot();
-
       await tripUseCase.createTrip(
         NewTrip(
           title: titleController.text.trim(),
           transport: _transport,
           group: _group,
           stops: stops.map(_toNewTripStop).toList(),
-          mapImage: mapImage,
+          mapImage: _mapImage,
         ),
       );
 

@@ -2,27 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trip_planner/entities/stop.dart';
 import 'package:trip_planner/infrastructure/presentation/app/intl/app_localizations.dart';
+import 'package:trip_planner/infrastructure/presentation/features/trip/register/components/map.dart';
 import 'package:trip_planner/infrastructure/presentation/features/trip/register/state.dart';
 import 'package:trip_planner/infrastructure/presentation/shared/components/default_error_text.dart';
 import 'package:trip_planner/infrastructure/presentation/shared/utils/date_range.dart';
-import 'package:trip_planner/infrastructure/presentation/trip/map_screen.dart';
 import 'package:trip_planner/infrastructure/presentation/trip/trip_state.dart';
 
-/// The stops of the new trip, on a map and as a list. Stops are added by
-/// tapping the map.
+/// The stops of the new trip. They are added on the map, which opens in full
+/// screen.
 class TripRegisterStops extends StatelessWidget {
   /// Standard constructor.
   const TripRegisterStops({super.key});
 
   Future<void> _openMap(BuildContext context) async {
-    final state = context.read<TripRegisterState>();
-
     await Navigator.push(
       context,
-      MaterialPageRoute<void>(builder: (_) => const MapScreen()),
+      MaterialPageRoute<void>(builder: (_) => const TripRegisterMap()),
     );
-
-    state.reloadMap();
   }
 
   @override
@@ -54,20 +50,9 @@ class TripRegisterStops extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 8),
-        ClipRRect(
-          borderRadius: .circular(20),
-          child: SizedBox(height: 220, child: MapScreen(key: state.mapKey)),
-        ),
         for (final (index, stop) in stops.indexed) ...[
           const SizedBox(height: 14),
-          _StopRow(
-            stop: stop,
-            onDelete: () {
-              tripProvider.deleteStop(index);
-              state.reloadMap();
-            },
-          ),
+          _StopRow(stop: stop, onDelete: () => tripProvider.deleteStop(index)),
         ],
         if (state.submitted && stops.isEmpty) ...[
           const SizedBox(height: 14),
