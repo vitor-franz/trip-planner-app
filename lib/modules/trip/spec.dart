@@ -2,6 +2,14 @@ import 'package:trip_planner/entities/trip.dart';
 
 /// Defines the interface for managing trips.
 abstract interface class TripUseCase {
+  /// Finds which of [stops] the period from [startDate] to [endDate] overlaps, or
+  /// null when it is free. A stop may start on the day another one ends.
+  NewTripStop? findOverlappingStop(
+    Iterable<NewTripStop> stops,
+    DateTime startDate,
+    DateTime endDate,
+  );
+
   /// Creates [trip], with its group and stops.
   Future<void> createTrip(NewTrip trip);
 

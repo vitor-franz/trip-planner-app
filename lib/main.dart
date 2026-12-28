@@ -39,8 +39,7 @@ Future<void> main() async {
           ),
         ),
         ChangeNotifierProvider(
-          create: (_) =>
-              TripProvider(tripUseCase: tripUseCase, stopUseCase: stopUseCase),
+          create: (_) => TripProvider(tripUseCase: tripUseCase),
         ),
       ],
       child: const _TripPlannerApp(),

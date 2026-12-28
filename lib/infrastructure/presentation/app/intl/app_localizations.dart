@@ -19,6 +19,25 @@ class AppLocalizations {
 
   static final Map<String, Map<String, String>> _localizedValues = {
     'en': {
+      // Trip Map Screen
+      'my_location': 'My location',
+      'show_whole_trip': 'Show the whole trip',
+      'search_place': 'Search for a place',
+      'search': 'Search',
+      'search_failed': 'Couldn\'t search. Check your internet and try again.',
+      'where_to': 'Where are you going?',
+      'where_to_hint': 'Tap the map or search for a place to create the first stop.',
+      'finish': 'Done',
+      'night': '{0} night',
+      'nights': '{0} nights',
+      'optional': '(optional)',
+      'stops_overlap': 'These dates overlap your stop in {0}.',
+      'edit_item': 'Edit {0}',
+      'map_not_loaded': 'The map didn\'t load',
+      'map_not_loaded_hint': 'Check your internet and try again.',
+      'try_again': 'Try again',
+      'location_failed': 'Couldn\'t get your location. Check that it is on and allowed for the app.',
+
       // Bottom Navigation
       'nav_home': 'Home',
 
@@ -75,25 +94,18 @@ class AppLocalizations {
       'age_required': 'Age is required.',
       'start_date_required': 'Start date is required.',
       'end_date_required': 'End date is required.',
-      'end_date_error': 'End date cannot be before start date.',
 
       // Map Screen
-      'selectDates': 'Select Dates',
       'startDate': 'Start Date',
       'endDate': 'End Date',
-      'selectExperiences': 'Select Experiences',
       'immersionDifferentCulture': 'Immersion in a Different Culture',
       'exploreAlternativeCuisines': 'Explore Alternative Cuisines',
       'visitHistoricalSites': 'Visit Historical Sites',
       'visitLocalEstablishments': 'Visit Local Establishments',
       'contactWithNature': 'Contact With Nature',
       'saveChanges': 'Save Changes',
-      'edit': 'Edit',
       'delete': 'Delete',
       'addStop': 'Add Stop',
-      'deleteStop': 'Delete Stop',
-      'deleteStopConfirm': 'Are you sure you want to delete this stop? This action cannot be undone.',
-      'dates': 'Dates',
       'experiences': 'Experiences',
       'unknownPlace': 'Unknown Place',
       
@@ -181,6 +193,25 @@ class AppLocalizations {
       'spanish': 'Spanish',
     },
     'pt': {
+      // Trip Map Screen
+      'my_location': 'Minha localização',
+      'show_whole_trip': 'Mostrar a viagem inteira',
+      'search_place': 'Buscar um lugar',
+      'search': 'Buscar',
+      'search_failed': 'Não foi possível buscar. Confira a internet e tente de novo.',
+      'where_to': 'Para onde você vai?',
+      'where_to_hint': 'Toque no mapa ou busque um lugar para criar a primeira parada.',
+      'finish': 'Concluir',
+      'night': '{0} noite',
+      'nights': '{0} noites',
+      'optional': '(opcional)',
+      'stops_overlap': 'Essas datas coincidem com as da parada em {0}.',
+      'edit_item': 'Editar {0}',
+      'map_not_loaded': 'O mapa não carregou',
+      'map_not_loaded_hint': 'Confira a internet e tente de novo.',
+      'try_again': 'Tentar de novo',
+      'location_failed': 'Não foi possível obter sua localização. Confira se ela está ligada e permitida para o app.',
+
       // Bottom Navigation
       'nav_home': 'Início',
 
@@ -236,24 +267,17 @@ class AppLocalizations {
       'age_required': 'A idade é obrigatória.',
       'start_date_required': 'A data de início é obrigatória.',
       'end_date_required': 'A data de término é obrigatória.',
-      'end_date_error': 'A data de término não pode ser anterior à data de início.',
 
-      'selectDates': 'Selecionar Datas',
       'startDate': 'Data de Início',
       'endDate': 'Data de Término',
-      'selectExperiences': 'Selecionar Experiências',
       'immersionDifferentCulture': 'Imersão em uma Cultura Diferente',
       'exploreAlternativeCuisines': 'Explorar Culinárias Alternativas',
       'visitHistoricalSites': 'Visitar Locais Históricos',
       'visitLocalEstablishments': 'Visitar Estabelecimentos Locais',
       'contactWithNature': 'Contato com a Natureza',
       'saveChanges': 'Salvar Alterações',
-      'edit': 'Editar',
       'delete': 'Excluir',
       'addStop': 'Adicionar Parada',
-      'deleteStop': 'Excluir Parada',
-      'deleteStopConfirm': 'Tem certeza de que deseja excluir esta parada? Essa ação não pode ser desfeita.',
-      'dates': 'Datas',
       'experiences': 'Experiências',
       'unknownPlace': 'Local Desconhecido',
       
@@ -342,6 +366,25 @@ class AppLocalizations {
       'spanish': 'Espanhol',
     },
     'es': {
+      // Trip Map Screen
+      'my_location': 'Mi ubicación',
+      'show_whole_trip': 'Mostrar todo el viaje',
+      'search_place': 'Buscar un lugar',
+      'search': 'Buscar',
+      'search_failed': 'No se pudo buscar. Revisa tu internet e inténtalo de nuevo.',
+      'where_to': '¿A dónde vas?',
+      'where_to_hint': 'Toca el mapa o busca un lugar para crear la primera parada.',
+      'finish': 'Listo',
+      'night': '{0} noche',
+      'nights': '{0} noches',
+      'optional': '(opcional)',
+      'stops_overlap': 'Esas fechas coinciden con las de la parada en {0}.',
+      'edit_item': 'Editar {0}',
+      'map_not_loaded': 'El mapa no se cargó',
+      'map_not_loaded_hint': 'Revisa tu internet e inténtalo de nuevo.',
+      'try_again': 'Intentar de nuevo',
+      'location_failed': 'No se pudo obtener tu ubicación. Revisa que esté activada y permitida para la app.',
+
       // Bottom Navigation
       'nav_home': 'Inicio',
 
@@ -398,24 +441,17 @@ class AppLocalizations {
       'age_required': 'La edad es obligatoria.',
       'start_date_required': 'La fecha de inicio es obligatoria.',
       'end_date_required': 'La fecha de finalización es obligatoria.',
-      'end_date_error': 'La fecha de finalización no puede ser anterior a la fecha de inicio.',
 
-      'selectDates': 'Seleccionar Fechas',
       'startDate': 'Fecha de Inicio',
       'endDate': 'Fecha de Finalización',
-      'selectExperiences': 'Seleccionar Experiencias',
       'immersionDifferentCulture': 'Inmersión en una Cultura Diferente',
       'exploreAlternativeCuisines': 'Explorar Cocinas Alternativas',
       'visitHistoricalSites': 'Visitar Sitios Históricos',
       'visitLocalEstablishments': 'Visitar Establecimientos Locales',
       'contactWithNature': 'Contacto con la Naturaleza',
       'saveChanges': 'Guardar Cambios',
-      'edit': 'Editar',
       'delete': 'Eliminar',
       'addStop': 'Agregar Parada',
-      'deleteStop': 'Eliminar Parada',
-      'deleteStopConfirm': '¿Estás seguro de que deseas eliminar esta parada? Esta acción no se puede deshacer.',
-      'dates': 'Fechas',
       'experiences': 'Experiencias',
       'unknownPlace': 'Lugar Desconocido',
       
@@ -568,28 +604,39 @@ class AppLocalizations {
   String get ageRequired => translate('age_required');
   String get startDateRequired => translate('start_date_required');
   String get endDateRequired => translate('end_date_required');
-  String get endDateError => translate('end_date_error');
   String get unexpectedError => translate('unexpected_error');
 
-  String get selectDates => translate('selectDates');
   String get startDate => translate('startDate');
   String get endDate => translate('endDate');
-  String get selectExperiences => translate('selectExperiences');
   String get immersionDifferentCulture => translate('immersionDifferentCulture');
   String get exploreAlternativeCuisines => translate('exploreAlternativeCuisines');
   String get visitHistoricalSites => translate('visitHistoricalSites');
   String get visitLocalEstablishments => translate('visitLocalEstablishments');
   String get contactWithNature => translate('contactWithNature');
   String get saveChanges => translate('saveChanges');
-  String get edit => translate('edit');
   String get delete => translate('delete');
   String get addStop => translate('addStop');
-  String get deleteStop => translate('deleteStop');
-  String get deleteStopConfirm => translate('deleteStopConfirm');
-  String get dates => translate('dates');
   String get experiences => translate('experiences');
   String get unknownPlace => translate('unknownPlace');
   
+  // Getters for Trip Map Screen
+  String get myLocation => translate('my_location');
+  String get showWholeTrip => translate('show_whole_trip');
+  String get searchPlace => translate('search_place');
+  String get search => translate('search');
+  String get searchFailed => translate('search_failed');
+  String get whereTo => translate('where_to');
+  String get whereToHint => translate('where_to_hint');
+  String get finish => translate('finish');
+  String nights(int count) => translate(count == 1 ? 'night' : 'nights', [count.toString()]);
+  String get optional => translate('optional');
+  String stopsOverlap(String name) => translate('stops_overlap', [name]);
+  String editItem(String name) => translate('edit_item', [name]);
+  String get mapNotLoaded => translate('map_not_loaded');
+  String get mapNotLoadedHint => translate('map_not_loaded_hint');
+  String get tryAgain => translate('try_again');
+  String get locationFailed => translate('location_failed');
+
   // Getters for List Trips Screen
   String get yourTrips => translate('yourTrips');
   String get activeTrips => translate('activeTrips');

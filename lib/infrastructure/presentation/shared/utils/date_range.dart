@@ -1,35 +1,46 @@
 import 'package:intl/intl.dart';
 
 /// Formats a period for the user, such as "5 – 9 jun 2027", in the language of
-/// [locale].
-///
-/// [start] and [end] are dates as the trips keep them (day/month/year). If one
-/// of them can't be read, both are shown as they are.
-String formatDateRange(String start, String end, String locale) {
-  final storedFormat = DateFormat('d/M/yyyy');
-  final startDate = storedFormat.tryParse(start);
-  final endDate = storedFormat.tryParse(end);
-  if (startDate == null || endDate == null) {
-    return '$start – $end';
-  }
-
-  // Some languages abbreviate the months with a period ("jun.").
-  String format(String pattern, DateTime date) {
-    return DateFormat(pattern, locale).format(date).replaceAll('.', '');
-  }
-
-  final endText = format('d MMM y', endDate);
-  if (startDate == endDate) {
+/// [locale]. Without [showYear], it is only "5 – 9 jun".
+String formatDateRange(
+  DateTime start,
+  DateTime end,
+  String locale, {
+  bool showYear = true,
+}) {
+  final startText = formatDate(start, locale, showYear: showYear);
+  final endText = formatDate(end, locale, showYear: showYear);
+  if (start == end) {
     return endText;
   }
 
-  if (startDate.year != endDate.year) {
-    return '${format('d MMM y', startDate)} – $endText';
+  if (start.year != end.year) {
+    return '$startText – $endText';
   }
 
-  if (startDate.month != endDate.month) {
-    return '${format('d MMM', startDate)} – $endText';
+  if (start.month != end.month) {
+    return '${formatDate(start, locale, showYear: false)} – $endText';
   }
 
-  return '${startDate.day} – $endText';
+  return '${start.day} – $endText';
+}
+
+/// Formats a day for the user, such as "5 jun 2027", in the language of
+/// [locale]. Without [showYear], it is only "5 jun".
+String formatDate(DateTime date, String locale, {bool showYear = true}) {
+  // Some languages abbreviate the months with a period ("jun.").
+  return DateFormat(
+    showYear ? 'd MMM y' : 'd MMM',
+    locale,
+  ).format(date).replaceAll('.', '');
+}
+
+/// Counts the nights between [start] and [end].
+int countNights(DateTime start, DateTime end) {
+  // In UTC, because a day with a clock change doesn't have 24 hours.
+  return DateTime.utc(
+    end.year,
+    end.month,
+    end.day,
+  ).difference(DateTime.utc(start.year, start.month, start.day)).inDays;
 }

@@ -48,17 +48,17 @@ class _TripRepository implements TripRepository {
       for (final stop in trip.stops) {
         final stopID = await transaction.insert('stops', {
           'trip_id': tripID,
-          'location': stop.location,
+          'location': stop.place.name,
           'start_date': _dateFormat.format(stop.startDate),
           'end_date': _dateFormat.format(stop.endDate),
-          'latitude': stop.latitude,
-          'longitude': stop.longitude,
+          'latitude': stop.place.position.latitude,
+          'longitude': stop.place.position.longitude,
         });
 
         for (final experience in stop.experiences) {
           await transaction.insert('user_experiences', {
             'stop_id': stopID,
-            'experience': experience,
+            'experience': experience.code,
           });
         }
       }

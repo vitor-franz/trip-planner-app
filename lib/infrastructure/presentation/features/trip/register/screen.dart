@@ -9,7 +9,6 @@ import 'package:trip_planner/infrastructure/presentation/shared/components/defau
 import 'package:trip_planner/infrastructure/presentation/shared/components/default_error_text.dart';
 import 'package:trip_planner/infrastructure/presentation/shared/components/default_text_field.dart';
 import 'package:trip_planner/infrastructure/presentation/shared/layout/shell_state.dart';
-import 'package:trip_planner/infrastructure/presentation/trip/trip_state.dart';
 
 /// Screen where the user creates a trip: title, transport, stops and group.
 class TripRegisterScreen extends StatefulWidget {
@@ -30,15 +29,14 @@ class _TripRegisterScreenState extends State<TripRegisterScreen> {
     final intl = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final state = context.read<TripRegisterState>();
-    final tripProvider = context.read<TripProvider>();
     final shellState = context.read<ShellState>();
 
     FocusScope.of(context).unfocus();
 
-    if (!state.validate(tripProvider.stops)) {
+    if (!state.validate()) {
       final missing = switch (state) {
         _ when state.titleMissing => _titleKey,
-        _ when tripProvider.stops.isEmpty => _stopsKey,
+        _ when state.stopsMissing => _stopsKey,
         _ => _groupKey,
       };
       await Scrollable.ensureVisible(
@@ -49,14 +47,12 @@ class _TripRegisterScreenState extends State<TripRegisterScreen> {
       return;
     }
 
-    final saved = await state.register(tripProvider.stops);
+    final saved = await state.register();
     if (!saved) {
       messenger.showSnackBar(SnackBar(content: Text(intl.tripNotSaved)));
       return;
     }
 
-    // Even if the user already left the screen, the form must be left empty.
-    tripProvider.stops = [];
     messenger.showSnackBar(
       SnackBar(content: Text(intl.tripCreatedSuccessfully)),
     );

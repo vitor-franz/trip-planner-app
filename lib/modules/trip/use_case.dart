@@ -12,6 +12,21 @@ class _TripUseCase implements TripUseCase {
   final TripRepository _repository;
 
   @override
+  NewTripStop? findOverlappingStop(
+    Iterable<NewTripStop> stops,
+    DateTime startDate,
+    DateTime endDate,
+  ) {
+    for (final stop in stops) {
+      if (startDate.isBefore(stop.endDate) && endDate.isAfter(stop.startDate)) {
+        return stop;
+      }
+    }
+
+    return null;
+  }
+
+  @override
   Future<void> createTrip(NewTrip trip) async {
     await _repository.createTrip(trip);
   }

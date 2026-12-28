@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:trip_planner/entities/person.dart';
+import 'package:trip_planner/entities/place.dart';
 import 'package:trip_planner/entities/stop.dart';
 
 /// Represents the transports of a trip.
@@ -25,6 +26,12 @@ enum Transport {
 
   /// How the transport is saved in the trip.
   final String code;
+
+  /// Whether the transport goes by road.
+  bool get usesRoads => switch (this) {
+    .car || .motorcycle || .bus => true,
+    .airplane || .ship => false,
+  };
 }
 
 /// Represents a trip being created, with what the user fills in the form.
@@ -67,20 +74,42 @@ final class NewTripPerson {
   final int age;
 }
 
+/// What the user can want to experience in a stop.
+enum Experience {
+  /// Getting to know a different culture.
+  differentCulture('DifferentCulture'),
+
+  /// Trying other cuisines.
+  alternativeCuisines('AlternativeCuisines'),
+
+  /// Visiting historical sites.
+  historicalSites('HistoricalSites'),
+
+  /// Visiting local establishments.
+  localEstablishments('LocalEstablishments'),
+
+  /// Contact with nature.
+  nature('Nature');
+
+  /// Standard constructor.
+  const Experience(this.code);
+
+  /// How the experience is saved.
+  final String code;
+}
+
 /// Represents a stop of a [NewTrip].
 final class NewTripStop {
   /// Standard constructor.
   const NewTripStop({
-    required this.location,
+    required this.place,
     required this.startDate,
     required this.endDate,
-    required this.latitude,
-    required this.longitude,
     required this.experiences,
   });
 
-  /// Name of the place.
-  final String location;
+  /// Where the stop is.
+  final Place place;
 
   /// Day of arrival.
   final DateTime startDate;
@@ -88,14 +117,8 @@ final class NewTripStop {
   /// Day of departure.
   final DateTime endDate;
 
-  /// Latitude of the place.
-  final double latitude;
-
-  /// Longitude of the place.
-  final double longitude;
-
   /// What the user wants to experience there; may be empty.
-  final List<String> experiences;
+  final Set<Experience> experiences;
 }
 
 // Trip's Model, of the screens not redesigned yet
