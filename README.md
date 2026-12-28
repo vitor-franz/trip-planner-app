@@ -58,5 +58,5 @@ flutter run
 ---
 
 # 💬 About
-Trip Planner is a cross-platform Flutter app designed for efficient trip management and record keeping.
+Trip Planner is an Android app built with Flutter, designed for efficient trip management and record keeping.
 It provides an intuitive interface, offline data handling, and multi-language support for global users.
